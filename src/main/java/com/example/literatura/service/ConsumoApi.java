@@ -1,10 +1,13 @@
 package com.example.literatura.service;
 
+import org.springframework.stereotype.Service;
+
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+@Service
 
 public class ConsumoApi {
     public String obtenerDatos(String url) {
@@ -23,6 +26,8 @@ public class ConsumoApi {
         }
 
         String json = response.body();
+        System.out.println("Respuesta de la API: " + json);
         return json;
+
     }
 }
